@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 class PostData {
   final String userName;
@@ -113,7 +113,7 @@ class NewsFeedScreen extends StatelessWidget {
       itemBuilder: (context, index) {
         final post = _posts[index];
 
-        return NewsFeedCard(
+        return PostCard(
           userName: post.userName,
           postContent: post.postContent,
           date: post.date,

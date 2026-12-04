@@ -12,6 +12,7 @@ class NotificationItem extends StatelessWidget {
     this.timeAgo,
     this.isUnread = false,
     this.onTap,
+    this.profileImage,
   });
 
   final String name;
@@ -20,8 +21,8 @@ class NotificationItem extends StatelessWidget {
   final String? timeAgo;
   final bool isUnread;
   final VoidCallback? onTap;
+  final String? profileImage;
 
-  // Local animal profile pictures
   static const Map<String, String> _profileImages = {
     'Test': 'assets/images/profiles/owl.jpg',
     'Cyrus Robles': 'assets/images/profiles/cat.jpg',
@@ -45,64 +46,90 @@ class NotificationItem extends StatelessWidget {
     'Daniel Soriano': 'assets/images/profiles/hamster.jpg',
   };
 
+  bool _isNetworkImage(String image) {
+    return image.startsWith('http://') || image.startsWith('https://');
+  }
+
+  Widget _buildProfileImage(String image) {
+    if (image.trim().isEmpty) {
+      return _imageFallback();
+    }
+
+    return Image(
+      image: _isNetworkImage(image)
+          ? NetworkImage(image)
+          : AssetImage(image) as ImageProvider,
+      width: 48.w,
+      height: 48.w,
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) {
+        return _imageFallback();
+      },
+    );
+  }
+
+  Widget _imageFallback() {
+    return Container(
+      width: 48.w,
+      height: 48.w,
+      color: FB_PRIMARY.withOpacity(0.15),
+      child: const Icon(Icons.person, color: Colors.grey),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final profileImage =
-        _profileImages[name] ?? 'assets/images/profiles/owl.jpg';
+    final image = profileImage ?? _profileImages[name] ?? '';
 
     return InkWell(
       onTap: onTap,
       child: Container(
         color: isUnread ? FB_LIGHT_PRIMARY.withOpacity(0.15) : Colors.white,
-        padding: EdgeInsets.all(ScreenUtil().setSp(15)),
+        padding: EdgeInsets.all(15.w),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             CircleAvatar(
-              radius: ScreenUtil().setSp(24),
+              radius: 24.r,
               backgroundColor: FB_PRIMARY.withOpacity(0.15),
-              backgroundImage: AssetImage(profileImage),
+              child: ClipOval(child: _buildProfileImage(image)),
             ),
-            SizedBox(width: ScreenUtil().setWidth(12)),
+            SizedBox(width: 12.w),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   CustomFont(
                     text: name,
-                    fontSize: ScreenUtil().setSp(18),
+                    fontSize: 18.sp,
                     color: Colors.black,
                     fontWeight: FontWeight.w800,
                   ),
-                  SizedBox(height: ScreenUtil().setHeight(2)),
+                  SizedBox(height: 2.h),
                   CustomFont(
                     text: 'Posted: $post',
-                    fontSize: ScreenUtil().setSp(13),
+                    fontSize: 13.sp,
                     color: Colors.black87,
                   ),
-                  SizedBox(height: ScreenUtil().setHeight(2)),
+                  SizedBox(height: 2.h),
                   CustomFont(
                     text: description,
-                    fontSize: ScreenUtil().setSp(12),
+                    fontSize: 12.sp,
                     color: Colors.black54,
                     fontStyle: FontStyle.italic,
                   ),
                   if (timeAgo != null) ...[
-                    SizedBox(height: ScreenUtil().setHeight(4)),
+                    SizedBox(height: 4.h),
                     CustomFont(
                       text: timeAgo!,
-                      fontSize: ScreenUtil().setSp(11),
+                      fontSize: 11.sp,
                       color: FB_SECONDARY,
                     ),
                   ],
                 ],
               ),
             ),
-            Icon(
-              Icons.more_horiz,
-              size: ScreenUtil().setSp(20),
-              color: Colors.black54,
-            ),
+            Icon(Icons.more_horiz, size: 20.sp, color: Colors.black54),
           ],
         ),
       ),

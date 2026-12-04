@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../widgets/notification.dart';
+import '../widgets/custom_info.dart';
 
 class NotificationEntry {
   final String name;
@@ -169,7 +169,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
             isUnread: item.isUnread,
             onTap: () {
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('Opened notification from ${item.name}')),
+                SnackBar(
+                  content: Text('Opened notification from ${item.name}'),
+                ),
               );
             },
           );

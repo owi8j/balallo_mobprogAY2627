@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_font.dart';
 
-class NewsFeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
@@ -11,7 +11,7 @@ class NewsFeedCard extends StatelessWidget {
   final String profileImage;
   final String? postImage;
 
-  const NewsFeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -20,6 +20,69 @@ class NewsFeedCard extends StatelessWidget {
     this.numOfLikes = 0,
     this.postImage,
   });
+
+  // CHECK IF IMAGE IS A NETWORK URL
+  bool _isNetworkImage(String image) {
+    return image.startsWith('http://') || image.startsWith('https://');
+  }
+
+  // PROFILE IMAGE WITH ASSET, NETWORK, AND FALLBACK SUPPORT
+  Widget _buildProfileImage(String image) {
+    if (image.trim().isEmpty) {
+      return _profileFallback();
+    }
+
+    return Image(
+      image: _isNetworkImage(image)
+          ? NetworkImage(image)
+          : AssetImage(image) as ImageProvider,
+      width: 40.w,
+      height: 40.w,
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) {
+        return _profileFallback();
+      },
+    );
+  }
+
+  Widget _profileFallback() {
+    return Container(
+      width: 40.w,
+      height: 40.w,
+      color: Colors.grey[200],
+      child: const Icon(Icons.person, color: Colors.grey),
+    );
+  }
+
+  // POST IMAGE WITH ASSET, NETWORK, AND FALLBACK SUPPORT
+  Widget _buildPostImage(String image) {
+    if (image.trim().isEmpty) {
+      return _postImageFallback();
+    }
+
+    return Image(
+      image: _isNetworkImage(image)
+          ? NetworkImage(image)
+          : AssetImage(image) as ImageProvider,
+      width: double.infinity,
+      height: 250.h,
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) {
+        return _postImageFallback();
+      },
+    );
+  }
+
+  Widget _postImageFallback() {
+    return Container(
+      width: double.infinity,
+      height: 250.h,
+      color: Colors.grey[200],
+      child: const Center(
+        child: Icon(Icons.broken_image, size: 45, color: Colors.grey),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +99,7 @@ class NewsFeedCard extends StatelessWidget {
                 CircleAvatar(
                   radius: 20.r,
                   backgroundColor: Colors.grey[200],
-                  backgroundImage: AssetImage(profileImage),
+                  child: ClipOval(child: _buildProfileImage(profileImage)),
                 ),
                 SizedBox(width: 10.w),
                 Expanded(
@@ -73,31 +136,14 @@ class NewsFeedCard extends StatelessWidget {
             CustomFont(text: postContent, fontSize: 12.sp, color: Colors.black),
 
             // POST PHOTO
-            if (postImage != null) ...[
+            if (postImage != null && postImage!.trim().isNotEmpty) ...[
               SizedBox(height: 10.h),
               ClipRRect(
                 borderRadius: BorderRadius.circular(8.r),
                 child: SizedBox(
                   width: double.infinity,
                   height: 250.h,
-                  child: Image.asset(
-                    postImage!,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) {
-                      return Container(
-                        height: 250.h,
-                        color: Colors.grey[200],
-                        child: const Center(
-                          child: Icon(
-                            Icons.broken_image,
-                            size: 45,
-                            color: Colors.grey,
-                          ),
-                        ),
-                      );
-                    },
-                  ),
+                  child: _buildPostImage(postImage!),
                 ),
               ),
             ],
