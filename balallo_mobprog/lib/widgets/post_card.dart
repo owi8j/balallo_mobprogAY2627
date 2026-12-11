@@ -10,6 +10,7 @@ class PostCard extends StatelessWidget {
   final int numOfLikes;
   final String profileImage;
   final String? postImage;
+  final VoidCallback? onTap;
 
   const PostCard({
     super.key,
@@ -19,6 +20,7 @@ class PostCard extends StatelessWidget {
     required this.profileImage,
     this.numOfLikes = 0,
     this.postImage,
+    this.onTap,
   });
 
   // CHECK IF IMAGE IS A NETWORK URL
@@ -88,7 +90,10 @@ class PostCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       margin: EdgeInsets.all(10.w),
-      child: Padding(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
         padding: EdgeInsets.all(10.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -231,6 +236,7 @@ class PostCard extends StatelessWidget {
               color: Colors.black,
             ),
           ],
+        ),
         ),
       ),
     );

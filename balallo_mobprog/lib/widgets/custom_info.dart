@@ -3,8 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_font.dart';
 
-class NotificationItem extends StatelessWidget {
-  const NotificationItem({
+class CustomInformation extends StatelessWidget {
+  const CustomInformation({
     super.key,
     required this.name,
     required this.post,

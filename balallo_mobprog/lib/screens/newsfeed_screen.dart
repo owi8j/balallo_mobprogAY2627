@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../widgets/post_card.dart';
+import 'detail_screen.dart';
 
 class PostData {
   final String userName;
@@ -120,6 +121,21 @@ class NewsFeedScreen extends StatelessWidget {
           numOfLikes: post.numOfLikes,
           profileImage: post.profileImage,
           postImage: post.postImage,
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => DetailScreen(
+                  userName: post.userName,
+                  postContent: post.postContent,
+                  date: post.date,
+                  numOfLikes: post.numOfLikes,
+                  profileImage: post.profileImage,
+                  postImage: post.postImage,
+                ),
+              ),
+            );
+          },
         );
       },
     );

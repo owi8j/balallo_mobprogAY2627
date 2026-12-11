@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../widgets/custom_info.dart';
+import 'detail_screen.dart';
 
 class NotificationEntry {
   final String name;
@@ -161,16 +162,23 @@ class _NotificationScreenState extends State<NotificationScreen> {
         separatorBuilder: (_, __) => const Divider(height: 1),
         itemBuilder: (context, index) {
           final item = _notifications[index];
-          return NotificationItem(
+          return CustomInformation(
             name: item.name,
             post: item.post,
             description: item.description,
             timeAgo: item.timeAgo,
             isUnread: item.isUnread,
             onTap: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text('Opened notification from ${item.name}'),
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => DetailScreen(
+                    userName: item.name,
+                    postContent: item.post,
+                    date: item.timeAgo,
+                    numOfLikes: 0,
+                    profileImage: '',
+                  ),
                 ),
               );
             },
